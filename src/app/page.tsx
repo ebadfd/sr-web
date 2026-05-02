@@ -1115,7 +1115,9 @@ export default function Home() {
       });
 
       trimRecorder.start(100);
-      video.play();
+      // play() returns a Promise; swallow autoplay/abort rejections so they
+      // don't surface as unhandled-rejection warnings in stricter envs.
+      video.play().catch(() => { /* ignore */ });
 
       const duration = endTime - startTime;
 
